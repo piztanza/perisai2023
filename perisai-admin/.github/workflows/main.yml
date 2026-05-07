@@ -1,0 +1,41 @@
+name: deploy perisai admin website
+
+on: 
+  push:
+    branches:
+      - master
+
+jobs: 
+  web-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps: 
+    - name: Get Latest Code
+
+      uses: actions/checkout@v2
+
+    - name: sync files
+      uses: SamKirkland/FTP-Deploy-Action@4.1.0
+      with: 
+        server: ftp.perisai2023.id
+        username: ${{ secrets.USERNAME }}
+        password: ${{ secrets.PASSWORD }}
+        server-dir: /admin.perisai2023.id/
+
+    - name: Skip deployment for specific folders/files
+      run: |
+        if [ -d "img" ]; then
+          echo "Skipping img Folder"
+          rm -rf img
+        fi
+
+        if [ -d "vendor" ]; then
+          echo "Skipping vendor Folder"
+          rm -rf vendor
+        fi
+
+        if [ -d "connection.php" ]; then
+          echo "Skipping koneksi File"
+          rm -f connection.php 
+        fi

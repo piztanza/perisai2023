@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.print-wrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: transparent;
+}
+.main-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 2em 1em 2em 2em;
+  background: white;
+}
+.barcode-wrapper {
+  flex: 0 0 30%;
+  width: 30%;
+}
+.barcode {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.identity-wrapper {
+  flex: 0 0 70%;
+  width: 70%;
+}
+.identity {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1em;
+}
+.my-name {
+  font-style: italic;
+  font-size: 200px;
+}
+.instansi {
+  font-weight: 500;
+  font-size: 180px;
+  margin: 0;
+}
+.img-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

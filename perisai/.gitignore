@@ -1,0 +1,5 @@
+vendor/
+img/
+qr_codes/
+composer.lock
+.cpanel.yml.test

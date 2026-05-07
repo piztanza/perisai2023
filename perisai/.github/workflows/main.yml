@@ -1,0 +1,46 @@
+name: deploy website
+
+on: 
+  push:
+    branches:
+      - master
+
+jobs: 
+  web-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps: 
+    - name: Get Latest Code
+
+      uses: actions/checkout@v2
+
+    - name: sync files
+      uses: SamKirkland/FTP-Deploy-Action@4.1.0
+      with: 
+        server: ftp.perisai2023.id
+        username: ${{ secrets.USERNAME }}
+        password: ${{ secrets.PASSWORD }}
+        server-dir: /public_html/
+
+    - name: Skip deployment for specific folders/files
+      run: |
+        if [ -d "img" ]; then
+          echo "Skipping img Folder"
+          rm -rf img
+        fi
+
+        if [ -d "phpqrcode" ]; then
+          echo "Skipping phpqrcode Folder"
+          rm -rf phpqrcode
+        fi
+
+        if [ -d "qr_codes" ]; then
+          echo "Skipping qr_codes Folder"
+          rm -rf qr_codes
+        fi
+
+        if [ -d "koneksi.php" ]; then
+          echo "Skipping koneksi File"
+          rm -f koneksi.php 
+        fi
